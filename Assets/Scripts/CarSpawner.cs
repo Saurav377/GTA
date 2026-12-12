@@ -13,8 +13,8 @@ public class CarSpawner : MonoBehaviour
     public int carCount;
     public int maxCars;
 
-    private float minSpawnDistance = 150f; // Minimum distance for spawning cars
-    private float maxSpawnDistance = 200f; // Maximum distance for spawning cars
+    public float minSpawnDistance = 150f; // Minimum distance for spawning cars
+    public float maxSpawnDistance = 200f; // Maximum distance for spawning cars
     private float minSpawnDistanceSqr;
     private float maxSpawnDistanceSqr;
 
@@ -33,12 +33,13 @@ public class CarSpawner : MonoBehaviour
 
     void Update()
     {
-        if (carCount < maxCars)
+        DespawnCarsOutOfRange();
+
+        if (activeCars.Count < maxCars)
         {
             SpawnCarsInRange();
-            print("spawning");
         }
-        DespawnCarsOutOfRange();
+
         carCount = activeCars.Count;
     }
 
@@ -46,11 +47,16 @@ public class CarSpawner : MonoBehaviour
     {
         foreach (Transform waypoint in waypoints)
         {
-            // Check the squared distance between player and waypoint
-            float sqrDistanceToPlayer = (player.position - waypoint.position).sqrMagnitude;
+            // Strict maximum limit
+            if (activeCars.Count >= maxCars)
+                break;
 
-            // If waypoint is within the specified distance range and doesn't already have a car, check for nearby objects
-            if (sqrDistanceToPlayer >= minSpawnDistanceSqr && sqrDistanceToPlayer <= maxSpawnDistanceSqr && !activeCars.ContainsKey(waypoint))
+            float sqrDistanceToPlayer =
+                (player.position - waypoint.position).sqrMagnitude;
+
+            if (sqrDistanceToPlayer >= minSpawnDistanceSqr &&
+                sqrDistanceToPlayer <= maxSpawnDistanceSqr &&
+                !activeCars.ContainsKey(waypoint))
             {
                 if (!IsObjectNearby(waypoint.position))
                 {

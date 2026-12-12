@@ -2233,6 +2233,9 @@ MonoBehaviour:
   flipRearLeft: 0
   flipRearRight: 1
   speed: 0
+  minPitch: 0.5
+  maxPitch: 2
+  idlePitch: 0.8
   mobileControls: 0
   mobileControls2: 0
 --- !u!65 &5042927835078950758
@@ -2295,7 +2298,7 @@ MonoBehaviour:
   maxSpeed: 50
   brakeForce: 3000
   waypointDistance: 1
-  detectionDistance: 5
+  detectionDistance: 3
   frontLeftWheel: {fileID: 7633733984728784306}
   frontRightWheel: {fileID: 5304222870953374323}
   rearLeftWheel: {fileID: 1740170862686909323}
@@ -2348,6 +2351,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
+  currentHealth: 0
   fireEffect: {fileID: 911392053633305766}
   explosionPrefab: {fileID: 1121192042590650, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
   destroyedMaterial: {fileID: 2100000, guid: 7cc737b8ad9445347b519a077bed11db, type: 2}

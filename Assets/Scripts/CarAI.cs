@@ -218,6 +218,47 @@ public class CarAI : MonoBehaviour
         }
     }
 
+    private void OnDrawGizmos()
+    {
+        Vector3 rayOrigin = transform.position + Vector3.up * 0.5f;
+
+        float radius = 1f;
+
+        float brakingDistance = 0f;
+
+        if (Application.isPlaying && rb != null)
+        {
+            brakingDistance = Mathf.Pow(rb.linearVelocity.magnitude, 2)
+                            / (2 * (brakeForce / rb.mass));
+        }
+
+        float adjustedDistance = Mathf.Max(brakingDistance, detectionDistance);
+
+        Vector3 direction = transform.forward;
+        Vector3 endPosition = rayOrigin + direction * adjustedDistance;
+
+        // Draw the starting sphere
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(rayOrigin, radius);
+
+        // Draw the ending sphere
+        Gizmos.DrawWireSphere(endPosition, radius);
+
+        // Draw the connecting lines
+        Gizmos.DrawLine(rayOrigin + transform.right * radius,
+                        endPosition + transform.right * radius);
+
+        Gizmos.DrawLine(rayOrigin - transform.right * radius,
+                        endPosition - transform.right * radius);
+
+        // Draw detection result
+        if (Application.isPlaying && obstacleDetected)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(endPosition, radius);
+        }
+    }
+
     private void StopCar()
     {
         if (obstacleDetected)
