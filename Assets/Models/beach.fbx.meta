@@ -3,7 +3,12 @@ guid: 26a1de12f5132f44daa962a275976aa8
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: beach
+    second: {fileID: 2100000, guid: 5cb376d0db7a05740a79aac0372cad13, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
