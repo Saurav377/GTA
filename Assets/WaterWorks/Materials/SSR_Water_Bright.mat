@@ -82,7 +82,7 @@ Material:
     - _SrcBlend: 5
     - _Surface: 1
     - _Tiling: 0.2
-    - _Transparency: 0.9
+    - _Transparency: 1
     - _UseFoam: 1
     - _Use_Foam: 1
     - _WaveDist: 5
@@ -94,7 +94,7 @@ Material:
     - _ZWrite: 1
     - _ZWriteControl: 1
     m_Colors:
-    - _Color: {r: 0, g: 0.25911346, b: 0.38679248, a: 1}
+    - _Color: {r: 0.56993234, g: 0.7157637, b: 0.78867924, a: 1}
     - _EdgeColor: {r: 0.0485938, g: 0.49056602, b: 0.4076798, a: 1}
     - _Edge_Color: {r: 0.2507565, g: 0.3301887, b: 0.28799033, a: 1}
     - _FoamColor: {r: 4, g: 4, b: 4, a: 1}

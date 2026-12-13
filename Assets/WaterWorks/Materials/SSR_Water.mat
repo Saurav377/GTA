@@ -61,8 +61,8 @@ Material:
     - _Cull: 0
     - _Cutoff: 0
     - _CutoffSpeed: -0.4
-    - _Displacement_Amount: 0
-    - _Displacement_Scale: 1
+    - _Displacement_Amount: 7
+    - _Displacement_Scale: 7
     - _Displacement_Speed: 0.1
     - _DstBlend: 10
     - _Edge_Offset: 20
@@ -82,22 +82,22 @@ Material:
     - _SrcBlend: 5
     - _Surface: 1
     - _Tiling: 0.2
-    - _Transparency: 0.95
+    - _Transparency: 1
     - _UseFoam: 1
     - _Use_Foam: 1
-    - _WaveDist: 5
-    - _WaveFrequency: 3
-    - _WaveSpeed: 0.1
+    - _WaveDist: 30
+    - _WaveFrequency: 10
+    - _WaveSpeed: 0.2
     - _Wave_Speed: 2
     - _WorkflowMode: 1
     - _ZTest: 4
     - _ZWrite: 1
     - _ZWriteControl: 1
     m_Colors:
-    - _Color: {r: 0.19215687, g: 0.23921569, b: 0.2627451, a: 1}
-    - _EdgeColor: {r: 0.25098038, g: 0.32941175, b: 0.28627446, a: 1}
+    - _Color: {r: 0.36749732, g: 0.6182629, b: 0.6981132, a: 1}
+    - _EdgeColor: {r: 0.51377, g: 0.6980301, b: 0.7584905, a: 1}
     - _Edge_Color: {r: 0.2507565, g: 0.3301887, b: 0.28799033, a: 1}
-    - _FoamColor: {r: 4, g: 4, b: 4, a: 1}
+    - _FoamColor: {r: 5.3403134, g: 5.3403134, b: 5.3403134, a: 1}
     - _Foam_Color: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
