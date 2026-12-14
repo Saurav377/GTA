@@ -25072,7 +25072,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &694162264837191826
 Transform:
   m_ObjectHideFlags: 0
@@ -40389,6 +40389,7 @@ MonoBehaviour:
   fireEffect: {fileID: 4608336788658135367}
   explosionPrefab: {fileID: 1121192042590650, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
   destroyedMaterial: {fileID: 2100000, guid: 7cc737b8ad9445347b519a077bed11db, type: 2}
+  newCar: 0
 --- !u!1 &6943834869418157071
 GameObject:
   m_ObjectHideFlags: 0

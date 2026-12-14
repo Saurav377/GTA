@@ -21,9 +21,11 @@ public class CarHealth : MonoBehaviour
     Rigidbody carRb;
     WantedLevelManager wanted;
 
+    public bool newCar;
+
     void Start()
     {
-        wanted=FindAnyObjectByType<WantedLevelManager>();
+        wanted =FindAnyObjectByType<WantedLevelManager>();
         currentHealth = maxHealth;
         carRb = GetComponent<Rigidbody>();
 

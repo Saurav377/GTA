@@ -403,71 +403,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 244da09b7b7729d4a8fbfc69ce9446f7, type: 3}
---- !u!1001 &30950908
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 6013632388104371080, guid: 6e0965b76baec374d9a8e0c82f9033cb, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -40.420662
-      objectReference: {fileID: 0}
-    - target: {fileID: 6013632388104371080, guid: 6e0965b76baec374d9a8e0c82f9033cb, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -9.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6013632388104371080, guid: 6e0965b76baec374d9a8e0c82f9033cb, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 172.59
-      objectReference: {fileID: 0}
-    - target: {fileID: 6013632388104371080, guid: 6e0965b76baec374d9a8e0c82f9033cb, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6013632388104371080, guid: 6e0965b76baec374d9a8e0c82f9033cb, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6013632388104371080, guid: 6e0965b76baec374d9a8e0c82f9033cb, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6013632388104371080, guid: 6e0965b76baec374d9a8e0c82f9033cb, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6013632388104371080, guid: 6e0965b76baec374d9a8e0c82f9033cb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6013632388104371080, guid: 6e0965b76baec374d9a8e0c82f9033cb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6013632388104371080, guid: 6e0965b76baec374d9a8e0c82f9033cb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6013632388104371084, guid: 6e0965b76baec374d9a8e0c82f9033cb, type: 3}
-      propertyPath: m_Name
-      value: Water_Plane
-      objectReference: {fileID: 0}
-    - target: {fileID: 6013632388104371084, guid: 6e0965b76baec374d9a8e0c82f9033cb, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6013632388104371087, guid: 6e0965b76baec374d9a8e0c82f9033cb, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 6e0965b76baec374d9a8e0c82f9033cb, type: 3}
 --- !u!1 &38234747
 GameObject:
   m_ObjectHideFlags: 0
@@ -8499,13 +8434,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   carPrefabs:
-  - {fileID: 5998274368808104226, guid: 15a93988ea23fb54b973b33dda789bf9, type: 3}
   - {fileID: 6099032191555014658, guid: ae9d178be873e8f449001215591e6bc2, type: 3}
-  - {fileID: 3137661969301735372, guid: 157bb7243e495c741b3246ff7508ebe9, type: 3}
-  - {fileID: 1017579394492575414, guid: 16bc92c638a266a43abec89678767ab3, type: 3}
-  - {fileID: 6316949339807403424, guid: e86d07c434e2d6e4f903cb3afe13f180, type: 3}
   - {fileID: 6099032191555014658, guid: 2fab2eb9ebd75324aa3b0c0901ba5bdf, type: 3}
   - {fileID: 6099032191555014658, guid: 2b7abfef8e9030d46873d15a0e6b4bf7, type: 3}
+  - {fileID: 3137661969301735372, guid: 157bb7243e495c741b3246ff7508ebe9, type: 3}
+  - {fileID: 5998274368808104226, guid: 15a93988ea23fb54b973b33dda789bf9, type: 3}
+  - {fileID: 1017579394492575414, guid: 16bc92c638a266a43abec89678767ab3, type: 3}
+  - {fileID: 6316949339807403424, guid: e86d07c434e2d6e4f903cb3afe13f180, type: 3}
   waypointsParent: {fileID: 2118403312}
   player: {fileID: 1919300506}
   spawnRadius: 5
@@ -22066,6 +22001,5 @@ SceneRoots:
   - {fileID: 1751476365}
   - {fileID: 533564101}
   - {fileID: 1818468066}
-  - {fileID: 30950908}
   - {fileID: 588908517}
   - {fileID: 753833270}
