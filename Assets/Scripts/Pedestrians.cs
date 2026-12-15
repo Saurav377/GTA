@@ -123,21 +123,28 @@ public class Pedestrians : MonoBehaviour
         }
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage, Vector3 hitDirection)
     {
         wanted.IncreaseWantedLevel(3);
+
         Debug.Log("Bullet hit detected. Boosting speed!");
+
         StopCoroutine("BoostSpeed");
         StartCoroutine(BoostSpeed());
+
         health -= damage;
 
         if (health <= 0)
         {
             wanted.IncreaseWantedLevel(10);
+
             Debug.Log("Health is 0, falling like a ragdoll.");
+
             dead = true;
-            StopCoroutine(RandomMovement());
-            TriggerRagdoll();
+
+            StopAllCoroutines();
+
+            TriggerRagdoll(hitDirection, false);
         }
     }
 
@@ -152,11 +159,12 @@ public class Pedestrians : MonoBehaviour
         idleDuration = 3f;
     }
 
-    private void TriggerRagdoll()
+    private void TriggerRagdoll(Vector3 hitDirection, bool carImpact)
     {
         SetLayerRecursively(gameObject, "dead");
 
         Collider mainCollider = GetComponent<Collider>();
+
         if (mainCollider != null)
             mainCollider.enabled = false;
 
@@ -165,11 +173,16 @@ public class Pedestrians : MonoBehaviour
         animator.enabled = false;
         agent.enabled = false;
 
-        foreach (Rigidbody rg in ragdoll.GetComponentsInChildren<Rigidbody>())
+        Rigidbody[] ragdollBodies = ragdoll.GetComponentsInChildren<Rigidbody>();
+
+        foreach (Rigidbody rg in ragdollBodies)
         {
             rg.isKinematic = false;
-        }
 
+            // Push ragdoll away from bullet direction
+            if(!carImpact)
+                rg.AddForce(hitDirection * 8f, ForceMode.Impulse);
+        }
     }
 
 
@@ -195,7 +208,7 @@ public class Pedestrians : MonoBehaviour
                 health = 0;
                 dead = true;
                 StopCoroutine(RandomMovement());
-                TriggerRagdoll();
+                TriggerRagdoll(carRb.linearVelocity.normalized, true);
                 if (!carHitDead)
                 {
                     carHitDead = true;

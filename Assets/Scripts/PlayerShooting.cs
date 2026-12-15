@@ -8,7 +8,7 @@ public class PlayerShooting : MonoBehaviour
     public GameObject bulletPrefab;
     public Transform bulletSpawnPoint;
     public float bulletSpeed = 20f;
-    public float fireRate = 0.5f;
+    public float fireRate = 0.1f;
 
     [Header("Aiming Settings")]
     public Transform aimTransform; // The camera or crosshair's aiming target
@@ -17,12 +17,10 @@ public class PlayerShooting : MonoBehaviour
     private float nextFireTime = 0f;
 
     private Animator animator;
-    public Animation gun;
+    public Animation pistolGun, akGun;
     public GameObject crosshair;
-    public AudioSource gunaudio;
 
     [Header("Effects")]
-    public ParticleSystem muzzleFlash; // Reference to the particle system
     public GameObject bloodParticlePrefab; // Reference to the blood particle prefab
 
     [Header("Raycasting")]
@@ -39,11 +37,24 @@ public class PlayerShooting : MonoBehaviour
     private bool isShootButtonHeld = false;
     WantedLevelManager wanted;
 
+    [Header("Weapon Settings")]
+    public int weapon = 0; // 0 = Pistol, 1 = AK47
+
+
+    [Header("Weapon Effects")]
+    public ParticleSystem pistolMuzzleFlash;
+    public ParticleSystem ak47MuzzleFlash;
+
+    public AudioSource pistolAudio;
+    public AudioSource ak47Audio;
+    public GameObject pistol, ak;
+
     void Start()
     {
         animator = GetComponent<Animator>();
         crosshairImage = crosshair.GetComponent<Image>();
         wanted = FindAnyObjectByType<WantedLevelManager>();
+        UpdateWeaponSettings();
     }
 
     void Update()
@@ -51,6 +62,7 @@ public class PlayerShooting : MonoBehaviour
         isAiming = player.isAiming;
         HandleAiming();
         HandleShooting();
+        HandleWeaponSwitch();
 
         if (isAiming)
         {
@@ -61,6 +73,54 @@ public class PlayerShooting : MonoBehaviour
         {
             Shoot();
             nextFireTime = Time.time + fireRate;
+        }
+    }
+
+    void UpdateWeaponSettings()
+    {
+        switch (weapon)
+        {
+            case 0: // Pistol
+                fireRate = 0.5f;
+                ak.SetActive(false);
+                pistol.SetActive(true);
+                animator.SetInteger("Weapon", 0);
+                player.aimPitchOffset = 0;
+                break;
+
+            case 1: // AK47
+                fireRate = 0.1f;
+                pistol.SetActive(false);
+                ak.SetActive(true);
+                animator.SetInteger("Weapon", 1);
+                player.aimPitchOffset = 30;
+                break;
+        }
+    }
+
+    void HandleWeaponSwitch()
+    {
+        float scroll = Input.GetAxis("Mouse ScrollWheel");
+
+        if (scroll > 0f)
+        {
+            weapon++;
+
+            if (weapon > 1)
+                weapon = 0;
+
+            UpdateWeaponSettings();
+            Debug.Log("Weapon: " + (weapon == 0 ? "Pistol" : "AK47"));
+        }
+        else if (scroll < 0f)
+        {
+            weapon--;
+
+            if (weapon < 0)
+                weapon = 1;
+
+            UpdateWeaponSettings();
+            Debug.Log("Weapon: " + (weapon == 0 ? "Pistol" : "AK47"));
         }
     }
 
@@ -86,20 +146,16 @@ public class PlayerShooting : MonoBehaviour
             Shoot();
             nextFireTime = Time.time + fireRate;
 
-            if (animator != null)
-            {
-                gun.Play();
-            }
         }
         }
     }
+
 
     void Shoot()
     {
         if (!isAiming) return;
 
-        gunaudio.Play();
-        muzzleFlash.Play();
+        PlayWeaponEffects();
         wanted.IncreaseWantedLevel(1);
 
         RaycastHit hit;
@@ -116,7 +172,7 @@ public class PlayerShooting : MonoBehaviour
                 Pedestrians pedestrian = hit.collider.GetComponentInParent<Pedestrians>();
                 if (pedestrian != null)
                 {
-                    pedestrian.TakeDamage(hit.collider.CompareTag("npc_head") ? 10 : 1);
+                    pedestrian.TakeDamage(hit.collider.CompareTag("npc_head") ? 10 : 1, rayDirection);
                 }
                 SpawnBlood(hit);
             }
@@ -128,7 +184,7 @@ public class PlayerShooting : MonoBehaviour
                 if (cop != null)
                 {
                     cop.TakeDamage(hit.collider.CompareTag("police_head") ? 100 : 10,
-                                   hit.collider.CompareTag("police_head"));
+                                   hit.collider.CompareTag("police_head"), rayDirection);
                 }
                 SpawnBlood(hit);
             }
@@ -147,6 +203,36 @@ public class PlayerShooting : MonoBehaviour
 
         // Notify pedestrians after shooting
         AlertNearbyPedestrians();
+    }
+
+    void PlayWeaponEffects()
+    {
+        switch (weapon)
+        {
+            case 0: // Pistol
+                if (pistolMuzzleFlash != null)
+                    pistolMuzzleFlash.Play();
+
+                if (pistolAudio != null)
+                    pistolAudio.Play();
+                if (pistolGun != null)
+                {
+                    pistolGun.Play();
+                }
+                break;
+
+            case 1: // AK47
+                if (ak47MuzzleFlash != null)
+                    ak47MuzzleFlash.Play();
+
+                if (ak47Audio != null)
+                    ak47Audio.Play();
+                if (akGun != null)
+                {
+                    akGun.Play();
+                }
+                break;
+        }
     }
 
     void SpawnBlood(RaycastHit hit)

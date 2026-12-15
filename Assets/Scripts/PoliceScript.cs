@@ -133,7 +133,7 @@ public class PoliceScript : MonoBehaviour
         }
     }
 
-    public void TakeDamage(int damage, bool headshot = false)
+    public void TakeDamage(int damage, bool headshot = false, Vector3 hitDirection = default)
     {
         if (isDead) return;
 
@@ -141,26 +141,47 @@ public class PoliceScript : MonoBehaviour
         if (headshot) finalDamage *= 5;
 
         health -= finalDamage;
-        if (health <= 0) Die();
+
+        if (health <= 0)
+            Die(hitDirection);
     }
 
-    void Die()
+    void Die(Vector3 hitDirection = default)
     {
+        if (isDead) return;
+
         wanted.IncreaseWantedLevel(13);
         wanted.DecreaseCopCount();
-        if (isDead) return;
+
         isDead = true;
 
         agent.isStopped = true;
         agent.enabled = false;
-        if (shooter != null) shooter.enabled = false;
+
+        if (shooter != null)
+            shooter.enabled = false;
+
         anim.enabled = false;
 
         Rigidbody[] ragdollRigidbodies = GetComponentsInChildren<Rigidbody>();
         Collider[] ragdollColliders = GetComponentsInChildren<Collider>();
 
-        foreach (Rigidbody rb in ragdollRigidbodies) rb.isKinematic = false;
-        foreach (Collider col in ragdollColliders) if (col.gameObject != this.gameObject) col.enabled = true;
+        foreach (Rigidbody rb in ragdollRigidbodies)
+        {
+            rb.isKinematic = false;
+
+            if (hitDirection != Vector3.zero)
+            {
+                rb.AddForce(hitDirection.normalized * 8f, ForceMode.Impulse);
+            }
+        }
+
+        foreach (Collider col in ragdollColliders)
+        {
+            if (col.gameObject != this.gameObject)
+                col.enabled = true;
+        }
+
         SetLayerRecursively(gameObject, "dead");
 
         Destroy(gameObject, 5f);

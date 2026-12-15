@@ -25,8 +25,10 @@ public class PlayerMovement : MonoBehaviour
     public bool onpc;
 
     public DynamicJoystick joystick;
-    
-    
+
+    [SerializeField] public float aimPitchOffset = -5f;
+
+
 
     void Start()
     {
@@ -66,10 +68,14 @@ public class PlayerMovement : MonoBehaviour
         if (isAiming && upperBodyBone != null)
         {
             float pitch = cameraTransform.eulerAngles.x;
-            if (pitch > 180) pitch -= 360; // Normalize pitch
+
+            if (pitch > 180)
+                pitch -= 360;
+
+            pitch += aimPitchOffset;
 
             Quaternion targetRotation = Quaternion.Euler(pitch, 0f, 0f);
-            upperBodyBone.localRotation = targetRotation; // Ensure manual rotation is applied last
+            upperBodyBone.localRotation = targetRotation;
         }
     }
 
