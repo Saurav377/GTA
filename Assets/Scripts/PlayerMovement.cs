@@ -27,6 +27,7 @@ public class PlayerMovement : MonoBehaviour
     public DynamicJoystick joystick;
 
     [SerializeField] public float aimPitchOffset = -5f;
+    public bool isMelee;
 
 
 
@@ -65,7 +66,7 @@ public class PlayerMovement : MonoBehaviour
 
     void LateUpdate()
     {
-        if (isAiming && upperBodyBone != null)
+        if (isAiming && upperBodyBone != null && !isMelee)
         {
             float pitch = cameraTransform.eulerAngles.x;
 

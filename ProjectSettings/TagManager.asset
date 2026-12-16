@@ -16,6 +16,7 @@ TagManager:
   - right
   - police
   - police_head
+  - HitObject
   layers:
   - Default
   - TransparentFX
