@@ -128,7 +128,7 @@ public class PlayerHealth : MonoBehaviour
         yield return new WaitForSecondsRealtime(2.5f);
         Time.timeScale = 1f;
         Time.fixedDeltaTime = 0.02f;
-        SceneManager.LoadScene("SampleScene");
+        SceneManager.LoadScene("Vice City");
     }
 
     IEnumerator BustedScreen()
@@ -138,6 +138,6 @@ public class PlayerHealth : MonoBehaviour
         bustedScreen.SetActive(true);
         yield return new WaitForSecondsRealtime(2.5f);
         Time.timeScale = 1f;
-        SceneManager.LoadScene("SampleScene");
+        SceneManager.LoadScene("Vice City");
     }
 }

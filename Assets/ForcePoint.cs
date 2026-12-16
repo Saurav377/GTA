@@ -8,7 +8,8 @@ public class ForcePoint : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!other.CompareTag("Untagged") &&
+        if (!other.CompareTag("police") &&
+            !other.CompareTag("police_head") &&
             !other.CompareTag("npc") &&
             !other.CompareTag("npc_head"))
         {

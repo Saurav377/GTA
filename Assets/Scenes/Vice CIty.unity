@@ -8059,7 +8059,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pushUpward: 1
-  forceStrength: 500
+  forceStrength: 100
 --- !u!4 &652924071 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 244da09b7b7729d4a8fbfc69ce9446f7, type: 3}
@@ -9023,7 +9023,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pushUpward: 0
-  forceStrength: 500
+  forceStrength: 100
 --- !u!1001 &753833270
 PrefabInstance:
   m_ObjectHideFlags: 0
