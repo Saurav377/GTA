@@ -51,6 +51,7 @@ public class PlayerShooting : MonoBehaviour
     public GameObject pistol;
     public GameObject ak;
     public GameObject chainsaw;
+    private WeaponWheel wheel;
 
     private bool isAttacking = false;
 
@@ -59,6 +60,7 @@ public class PlayerShooting : MonoBehaviour
         animator = GetComponent<Animator>();
         crosshairImage = crosshair.GetComponent<Image>();
         wanted = FindAnyObjectByType<WantedLevelManager>();
+        wheel = FindAnyObjectByType<WeaponWheel>();
 
         UpdateWeaponSettings();
     }
@@ -92,7 +94,7 @@ public class PlayerShooting : MonoBehaviour
         }
     }
 
-    void UpdateWeaponSettings()
+    public void UpdateWeaponSettings()
     {
         // Reset attacking state
         isAttacking = false;
@@ -153,6 +155,7 @@ public class PlayerShooting : MonoBehaviour
                 weapon = 0;
 
             UpdateWeaponSettings();
+            wheel.UpdateWeapon(weapon);
 
             Debug.Log("Weapon: " + weapon);
         }
@@ -164,9 +167,12 @@ public class PlayerShooting : MonoBehaviour
                 weapon = 2;
 
             UpdateWeaponSettings();
+            wheel.UpdateWeapon(weapon);
 
             Debug.Log("Weapon: " + weapon);
         }
+
+        
     }
 
     // ---------------- CHAINSaw ----------------

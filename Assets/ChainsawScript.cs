@@ -28,10 +28,9 @@ public class ChainsawScript : MonoBehaviour
     public GameObject bloodParticlePrefab;
     public int bloodParticleCount = 5;
 
-    [Header("Force Point")]
-    public Rigidbody forcePoint;
-    public float rotationSpeed = 1000f;
-    private float rotationAngle;
+    private float carDamageTimer;
+    public float carDamageInterval = 1f;
+
 
     void Start()
     {
@@ -75,21 +74,6 @@ public class ChainsawScript : MonoBehaviour
        
     }
 
-    void FixedUpdate()
-    {
-        if (isAttacking && forcePoint != null)
-        {
-            rotationAngle += rotationSpeed * Time.fixedDeltaTime;
-
-            Quaternion targetRotation =
-                forcePoint.rotation * Quaternion.AngleAxis(
-                    rotationSpeed * Time.fixedDeltaTime,
-                    Vector3.up
-                );
-
-            forcePoint.MoveRotation(targetRotation);
-        }
-    }
 
     private void OnTriggerEnter(Collider other)
     {
@@ -148,6 +132,30 @@ public class ChainsawScript : MonoBehaviour
                 }
             }
 
+        }
+
+
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (!isAttacking) return;
+
+        if (other.CompareTag("Car"))
+        {
+            carDamageTimer += Time.deltaTime;
+
+            if (carDamageTimer >= carDamageInterval)
+            {
+                CarHealth carHealth = other.GetComponentInParent<CarHealth>();
+
+                if (carHealth != null)
+                {
+                    carHealth.TakeDamage(20);
+                }
+
+                carDamageTimer = 0f;
+            }
         }
     }
 }
