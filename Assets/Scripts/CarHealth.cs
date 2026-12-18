@@ -1,5 +1,6 @@
-﻿using UnityEngine;
-using System.Collections;
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
 public class CarHealth : MonoBehaviour
 {
@@ -22,6 +23,11 @@ public class CarHealth : MonoBehaviour
     WantedLevelManager wanted;
 
     public bool newCar;
+
+    [Header("Explosion Damage")]
+    public float explosionRadius = 10f;
+    public float npcExplosionForce = 800f;
+    public float npcUpwardForce = 300f;
 
     void Start()
     {
@@ -75,6 +81,7 @@ public class CarHealth : MonoBehaviour
         if (explosionPrefab != null)
         {
             GameObject explosion = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+            DamageNearbyNPCs();
             wanted.IncreaseWantedLevel(7);
             if (carController.enabled)
             {
@@ -124,6 +131,57 @@ public class CarHealth : MonoBehaviour
         
     }
 
+    void DamageNearbyNPCs()
+    {
+        Collider[] hitColliders = Physics.OverlapSphere(
+            transform.position,
+            explosionRadius
+        );
+
+        foreach (Collider hit in hitColliders)
+        {
+            Vector3 direction = hit.transform.position - transform.position;
+            direction.Normalize();
+
+            Vector3 explosionForce =
+                direction * npcExplosionForce +
+                Vector3.up * npcUpwardForce;
+
+            // NPC DAMAGE
+            if (hit.CompareTag("npc"))
+            {
+                Pedestrians pedestrian = hit.GetComponentInParent<Pedestrians>();
+
+                if (pedestrian != null && !pedestrian.dead)
+                {
+                    pedestrian.TakeDamage(10, explosionForce);
+                }
+            }
+
+            // POLICE DAMAGE
+            else if (hit.CompareTag("police"))
+            {
+                PoliceScript cop = hit.GetComponentInParent<PoliceScript>();
+
+                if (cop != null)
+                {
+                    cop.TakeDamage(10, true, explosionForce);
+                }
+            }
+
+            else if (hit.CompareTag("Player"))
+            {
+                PlayerHealth player = hit.GetComponentInParent<PlayerHealth>();
+
+                if (player != null)
+                {
+                    player.TakeDamage(10);
+                    //player.GetComponent<Rigidbody>().AddForce(explosionForce * 8f, ForceMode.Impulse);
+                }
+            }
+        }
+    
+    }
     private IEnumerator FadeInFire(GameObject fire, float duration)
     {
         ParticleSystem[] systems = fire.GetComponentsInChildren<ParticleSystem>();

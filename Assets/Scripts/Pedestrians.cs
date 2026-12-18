@@ -35,6 +35,8 @@ public class Pedestrians : MonoBehaviour
     WantedLevelManager wanted;
     bool carHitDead = false;
 
+
+
     void Start()
     {
         wanted=FindAnyObjectByType<WantedLevelManager>();

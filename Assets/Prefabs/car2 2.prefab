@@ -7311,6 +7311,9 @@ MonoBehaviour:
   flipRearLeft: 0
   flipRearRight: 1
   speed: 0
+  minPitch: 0.5
+  maxPitch: 2
+  idlePitch: 0.8
   mobileControls: 0
   mobileControls2: 0
 --- !u!65 &2731576082091675880
@@ -7430,6 +7433,10 @@ MonoBehaviour:
   fireEffect: {fileID: 7877808437649076963}
   explosionPrefab: {fileID: 1121192042590650, guid: e1b08032bec16ba4eb1ae23cbd572664, type: 3}
   destroyedMaterial: {fileID: 2100000, guid: 7cc737b8ad9445347b519a077bed11db, type: 2}
+  newCar: 0
+  explosionRadius: 5
+  npcExplosionForce: 800
+  npcUpwardForce: 300
 --- !u!1 &6141369052172473429
 GameObject:
   m_ObjectHideFlags: 0
